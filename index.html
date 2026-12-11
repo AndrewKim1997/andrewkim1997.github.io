@@ -38,7 +38,7 @@
       <div class="profile-link-buttons">
         <a href="https://scholar.google.com/citations?user=QOt0-48AAAAJ" target="_blank" rel="noopener noreferrer">
           <i class="ai ai-google-scholar"></i>
-          Google Scholar
+          <span>Google <span class="scholar-initial">S</span>cholar</span>
         </a>
 
         <a href="https://github.com/AndrewKim1997" target="_blank" rel="noopener noreferrer">
@@ -725,13 +725,17 @@
 
     const roleInitial = document.querySelector('.profile-panel .role-initial');
     const profileLinks = document.querySelector('.profile-link-buttons');
+    const scholarInitial = profileLinks.querySelector('.scholar-initial');
 
     const alignProfileLinks = () => {
-      const initial = roleInitial.getBoundingClientRect();
+      const roleLetter = roleInitial.getBoundingClientRect();
+      const scholarLetter = scholarInitial.getBoundingClientRect();
       const role = roleInitial.parentElement.getBoundingClientRect();
-      const initialCenter = initial.left + initial.width / 2;
-      const roleCenter = role.left + role.width / 2;
-      profileLinks.style.setProperty('--profile-link-offset', `${initialCenter - roleCenter}px`);
+      const links = profileLinks.getBoundingClientRect();
+      // Measure from each row's edge so the existing shift does not affect the result.
+      const roleInitialOffset = roleLetter.left - role.left + roleLetter.width / 2;
+      const scholarInitialOffset = scholarLetter.left - links.left + scholarLetter.width / 2;
+      profileLinks.style.setProperty('--profile-link-offset', `${roleInitialOffset - scholarInitialOffset}px`);
     };
 
     alignProfileLinks();
