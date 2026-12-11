@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1/css/academicons.min.css">
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261211-profile-links">
+  <link rel="stylesheet" href="style.css?v=20261211-scientist-initial">
 </head>
 <body id="home">
 
@@ -33,7 +33,7 @@
       <h1>Dongseok Kim</h1>
 
       <p class="role">
-        Computer Scientist
+        Computer <span class="role-initial">S</span>cientist
       </p>
       <div class="profile-link-buttons">
         <a href="https://scholar.google.com/citations?user=QOt0-48AAAAJ" target="_blank" rel="noopener noreferrer">
@@ -722,6 +722,21 @@
     window.addEventListener('hashchange', scheduleSectionRailUpdate);
     window.addEventListener('load', scheduleSectionRailUpdate);
     updateSectionRail();
+
+    const roleInitial = document.querySelector('.profile-panel .role-initial');
+    const profileLinks = document.querySelector('.profile-link-buttons');
+
+    const alignProfileLinks = () => {
+      const initial = roleInitial.getBoundingClientRect();
+      const role = roleInitial.parentElement.getBoundingClientRect();
+      const initialCenter = initial.left + initial.width / 2;
+      const roleCenter = role.left + role.width / 2;
+      profileLinks.style.setProperty('--profile-link-offset', `${initialCenter - roleCenter}px`);
+    };
+
+    alignProfileLinks();
+    window.addEventListener('resize', alignProfileLinks);
+    document.fonts.ready.then(alignProfileLinks);
   </script>
 </body>
 </html>

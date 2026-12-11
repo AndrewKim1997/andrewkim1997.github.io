@@ -137,6 +137,7 @@ a:hover {
   align-items: center;
   gap: 8px;
   margin-top: 24px;
+  transform: translateX(var(--profile-link-offset, 0px));
 }
 
 .profile-link-buttons a {
