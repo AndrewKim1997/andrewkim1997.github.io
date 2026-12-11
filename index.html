@@ -12,20 +12,20 @@
   <!-- Main stylesheet -->
   <link rel="stylesheet" href="style.css?v=20261004-spacing">
 </head>
-<body>
+<body id="home">
 
   <nav class="top-nav">
     <a class="nav-name" href="#home">Dongseok Kim</a>
 
     <div class="nav-links">
-      <a class="active" href="#home">Home</a>
+      <a class="active" href="#home" aria-current="location">Biography</a>
       <a href="#publications">Publications</a>
       <a href="#patents">Patents</a>
       <a href="#service">Service</a>
     </div>
   </nav>
 
-  <main id="home" class="home-page">
+  <main class="home-page">
 
     <aside class="profile-panel">
       <img src="profile.png" alt="Dongseok Kim" class="profile-photo">
@@ -646,32 +646,46 @@
   <script>
     const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
     const pageSections = navLinks
+      .filter((link) => link.getAttribute('href') !== '#home')
       .map((link) => document.querySelector(link.getAttribute('href')))
       .filter(Boolean);
 
     const setActiveLink = (id) => {
       navLinks.forEach((link) => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        const active = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
       });
     };
 
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    const updateTopNav = (marker) => {
+      let currentId = 'home';
 
-      if (visible) {
-        setActiveLink(visible.target.id);
+      if (window.scrollY > 0) {
+        pageSections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= marker) {
+            currentId = section.id;
+          }
+        });
+
+        if (pageSections.length && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+          currentId = pageSections[pageSections.length - 1].id;
+        }
       }
-    }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.05, 0.2, 0.5] });
 
-    pageSections.forEach((section) => observer.observe(section));
+      setActiveLink(currentId);
+    };
 
     const sectionLinks = Array.from(document.querySelectorAll('.section-rail a[href^="#"]'));
     const sectionTargets = sectionLinks.map((link) => document.querySelector(link.getAttribute('href')));
 
     const updateSectionRail = () => {
       const marker = Math.max(126, window.innerHeight * 0.35);
+      updateTopNav(marker);
       let currentIndex = 0;
 
       sectionTargets.forEach((section, index) => {
