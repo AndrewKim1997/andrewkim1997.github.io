@@ -336,7 +336,7 @@ a:hover {
 }
 
 .publication-card h3,
-.patent-card h2,
+.patent-card h3,
 .service-card h3 {
   margin-top: 8px;
   margin-bottom: 8px;
@@ -344,10 +344,6 @@ a:hover {
   font-size: 18px;
   font-weight: 650;
   line-height: 1.45;
-}
-
-.patent-card h2 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 .publication-meta,
